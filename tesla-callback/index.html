@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Back to the app</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="font-family:sans-serif;max-width:40em;margin:3em auto;padding:0 1em">
+<h1>Signed in</h1>
+<p id="msg">Going back to Murat Window Control…</p>
+<p><a id="go" href="#">Tap here if the app didn't open</a></p>
+<script>
+// Tesla sends the login code here; hand it to the Android app (mwc://callback?code=...&state=...).
+var q = location.search.substring(1);
+var target = "mwc://callback?" + q;
+document.getElementById("go").href = target;
+if (/(^|&)code=/.test(q)) { location.href = target; }
+else { document.getElementById("msg").textContent = "No sign-in code in this address."; }
+</script>
+</body></html>
